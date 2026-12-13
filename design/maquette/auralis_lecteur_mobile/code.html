@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auralis — Lecteur Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2563EB',
+        'theme-amber': '#E86F2C',
+        'theme-emerald': '#10B981',
+        'theme-cobalt': '#2563EB',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'beat-pulse': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'beat-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'beat-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :root {
+      --auralis-accent: #2563EB;
+      --auralis-accent-soft: rgba(37, 99, 235, 0.3);
+    }
+    @keyframes coverFloat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+    @keyframes edgeBeatGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes edgeFlowX {
+      0% { transform: translateX(-60%); }
+      100% { transform: translateX(160%); }
+    }
+    @keyframes edgeFlowY {
+      0% { transform: translateY(-60%); }
+      100% { transform: translateY(160%); }
+    }
+    .edge-visualizer {
+      opacity: 0;
+      transition: opacity 300ms ease-out;
+    }
+    .is-playing .edge-visualizer {
+      opacity: 1;
+      animation: edgeBeatGlow 1.6s ease-in-out infinite;
+    }
+    .is-playing .edge-beam-top {
+      animation: edgeFlowX 2.8s linear infinite;
+    }
+    .is-playing .edge-beam-bottom {
+      animation: edgeFlowX 2.8s linear infinite reverse;
+    }
+    .is-playing .edge-beam-right {
+      animation: edgeFlowY 2.4s linear infinite;
+    }
+    .is-playing .edge-beam-left {
+      animation: edgeFlowY 2.4s linear infinite reverse;
+    }
+    .is-playing .mobile-cover-anim {
+      animation: coverFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes portraitKenBurns {
+      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(0, -1%, 0); }
+    }
+    @keyframes playHaloRing {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    .is-playing .artist-ken-burns {
+      animation: portraitKenBurns 14s ease-in-out infinite;
+    }
+    .is-playing .play-ring {
+      animation: playHaloRing 1.5s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+    .fav-pop {
+      animation: heartPop 280ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .is-playing .mobile-cover-anim,
+      .is-playing .artist-ken-burns,
+      .is-playing .play-ring,
+      .is-playing .edge-visualizer,
+      .is-playing .edge-beam-top,
+      .is-playing .edge-beam-bottom,
+      .is-playing .edge-beam-left,
+      .is-playing .edge-beam-right {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div id="mobile-shell" class="relative overflow-hidden min-h-[884px] flex flex-col justify-between bg-light-surface dark:bg-dark-surface p-gutter-lg gap-gutter-md is-playing" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- EDGE RHYTHM ANIMATION (Perimeter) -->
+    <div id="m-edge-overlay" aria-hidden="true" class="edge-visualizer fixed inset-0 pointer-events-none z-50 overflow-hidden" style="box-shadow: inset 0 0 28px var(--auralis-accent-soft);">
+      <canvas id="m-edge-canvas" class="w-full h-full block"></canvas>
+      <div id="m-edge-flux-beams">
+        <div class="absolute top-0 left-0 right-0 h-0.5 overflow-hidden">
+          <div class="edge-beam-top w-1/2 h-full" style="background: linear-gradient(90deg, transparent, var(--auralis-accent), transparent);"></div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-0.5 overflow-hidden">
+          <div class="edge-beam-bottom w-1/2 h-full" style="background: linear-gradient(90deg, transparent, var(--auralis-accent), transparent);"></div>
+        </div>
+        <div class="absolute top-0 bottom-0 left-0 w-0.5 overflow-hidden">
+          <div class="edge-beam-left w-full h-1/2" style="background: linear-gradient(180deg, transparent, var(--auralis-accent), transparent);"></div>
+        </div>
+        <div class="absolute top-0 bottom-0 right-0 w-0.5 overflow-hidden">
+          <div class="edge-beam-right w-full h-1/2" style="background: linear-gradient(180deg, transparent, var(--auralis-accent), transparent);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL-SCREEN ARTIST BACKDROP -->
+    <img id="m-artist-bg" src="https://lh3.googleusercontent.com/aida/ALJJyrBtu5rGRFy591E6SsCBcLvhNWY0_DRg5zXe8yS16fhBYd2SXHCTsn5tKLbq8DUNVYkFDABISGYhZADcHfVaUgECNmhnd1cT5dB_vGuj8GjCV5PodIin-q0OmfcHfpxU4oXUTy4QawK5a9PcCDKmTnfu3sfLG1ch3vKEGdkJkZOeMeShvhnF0CDR5sPS6aX1HRAbp1eksJmziExIIFjB5M9_SVHmF3FeDKRsxJxLD_RIP73NY253khHZ8sjvdYc" alt="Arrière-plan de Klara Vance" class="artist-ken-burns absolute inset-0 w-full h-full object-cover object-top z-0 pointer-events-none">
+    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-light-surface/75 via-light-surface/65 to-light-surface/90 dark:from-dark-surface/70 dark:via-dark-surface/60 dark:to-dark-surface/90 z-0 pointer-events-none"></div>
+
+    <!-- Top Header: Brand + Edge Style + Theme Switcher -->
+    <header class="relative z-10 flex items-center justify-between gap-gutter-xs">
+      <div class="flex items-center gap-gutter-xs">
+        <div class="w-8 h-8 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Auralis</span>
+      </div>
+
+      <!-- Edge Style Cycle Button -->
+      <button id="m-edge-cycle" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">Bords: Flux</button>
+
+      <!-- Compact Theme Dots -->
+      <div class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="group" aria-label="Sélecteur de thème">
+        <button type="button" data-theme="crimson" aria-label="Thème Crimson" class="m-theme-btn w-5 h-5 rounded-full bg-accent ring-2 ring-light-on-surface dark:ring-dark-on-surface"></button>
+        <button type="button" data-theme="amber" aria-label="Thème Solaris" class="m-theme-btn w-5 h-5 rounded-full bg-theme-amber"></button>
+        <button type="button" data-theme="emerald" aria-label="Thème Aurora" class="m-theme-btn w-5 h-5 rounded-full bg-theme-emerald"></button>
+        <button type="button" data-theme="ivory" aria-label="Thème Ivory" class="m-theme-btn w-5 h-5 rounded-full bg-light-surface-dim border border-light-outline"></button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Lecteur en cours -->
+    <main id="m-panel-player" role="tabpanel" aria-labelledby="m-tab-player" class="relative z-10 flex-1 flex flex-col justify-between gap-gutter-md">
+      <!-- Live Spectrum + Track Info -->
+      <div class="flex flex-col items-center gap-gutter-md mt-auto">
+        <!-- Live Visualizer -->
+        <div class="w-full p-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <canvas id="m-visualizer" width="320" height="52" class="w-full h-12 block"></canvas>
+        </div>
+
+        <!-- Track Info -->
+        <div class="w-full flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col min-w-0 gap-gutter-xs">
+            <h1 id="m-title" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="display-lg-mobile">Nuit Électrique</h1>
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <img id="m-artist-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrBtu5rGRFy591E6SsCBcLvhNWY0_DRg5zXe8yS16fhBYd2SXHCTsn5tKLbq8DUNVYkFDABISGYhZADcHfVaUgECNmhnd1cT5dB_vGuj8GjCV5PodIin-q0OmfcHfpxU4oXUTy4QawK5a9PcCDKmTnfu3sfLG1ch3vKEGdkJkZOeMeShvhnF0CDR5sPS6aX1HRAbp1eksJmziExIIFjB5M9_SVHmF3FeDKRsxJxLD_RIP73NY253khHZ8sjvdYc" alt="Portrait de Klara Vance" onclick="window.location.href=&#39;../artist-profile-mobile/AuralisArtistMobile.html&#39;" class="w-6 h-6 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0 cursor-pointer">
+              <p id="m-artist" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Klara Vance · FLAC 24-bit</p>
+            </div>
+          </div>
+          <button id="m-fav-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ajouter aux favoris" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrubber & Controls -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <input id="m-progress" type="range" min="0" max="228" value="102" aria-label="Progression" class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest accent-light-primary-container dark:accent-dark-primary-container cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span id="m-time-cur" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">01:42</span>
+            <span id="m-time-tot" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">03:48</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <button id="m-rew-10" type="button" aria-label="Reculer de 10 secondes" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay_10</span>
+          </button>
+          <button id="m-prev" type="button" aria-label="Précédent" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skip_previous</span>
+          </button>
+          <div class="relative inline-flex items-center justify-center">
+            <span aria-hidden="true" class="play-ring absolute inset-0 rounded-full border-2 border-light-primary dark:border-dark-primary pointer-events-none" style="border-color: var(--auralis-accent);"></span>
+            <button id="m-play" type="button" aria-label="Lecture ou Pause" class="relative inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container active:scale-95 transition-transform duration-state-change">
+              <span id="m-play-icon" class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+            </button>
+          </div>
+          <button id="m-next" type="button" aria-label="Suivant" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skip_next</span>
+          </button>
+          <button id="m-fwd-10" type="button" aria-label="Avancer de 10 secondes" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forward_10</span>
+          </button>
+        </div>
+
+        <!-- Compact Audiophile Utilities -->
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button id="m-spatial-btn" type="button" aria-pressed="true" class="flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm truncate" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">surround_sound</span>
+            <span id="m-spatial-label" class="truncate">Spatial 3D</span>
+          </button>
+          <button id="m-speed-btn" type="button" class="flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">speed</span>
+            <span id="m-speed-label">1.0x</span>
+          </button>
+          <button id="m-sleep-btn" type="button" class="flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm truncate" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">timer</span>
+            <span id="m-sleep-label" class="truncate">Off</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: Paroles synchronisées -->
+    <section id="m-panel-lyrics" role="tabpanel" aria-labelledby="m-tab-lyrics" hidden class="flex-1 flex flex-col gap-gutter-md justify-center">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Paroles</h2>
+        <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-sm">SYNC · LRC</span>
+      </div>
+      <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-80" data-design-text-token="body-md">Les néons s&#39;allument sur le bitume froid,</p>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-80" data-design-text-token="body-md">Le synthé respire au creux de nos voix.</p>
+        <p class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Sous l&#39;onde électrique, le temps s&#39;arrête ici,</p>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-75" data-design-text-token="body-md">Chaque battement trace un horizon infini.</p>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-80" data-design-text-token="body-md">Laisse la basse guider nos pas dans la nuit.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Égaliseur -->
+    <section id="m-panel-eq" role="tabpanel" aria-labelledby="m-tab-eq" hidden class="flex-1 flex flex-col gap-gutter-md justify-center">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Égaliseur</h2>
+        <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Studio</span>
+      </div>
+      <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <label class="grid grid-cols-[52px_1fr_44px] items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">60 Hz</span>
+          <input type="range" min="-12" max="12" value="4" class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest accent-light-primary-container dark:accent-dark-primary-container">
+          <span class="font-mono text-mono-sm text-right tabular-nums" data-design-text-token="mono-sm">+4 dB</span>
+        </label>
+        <label class="grid grid-cols-[52px_1fr_44px] items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">230 Hz</span>
+          <input type="range" min="-12" max="12" value="2" class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest accent-light-primary-container dark:accent-dark-primary-container">
+          <span class="font-mono text-mono-sm text-right tabular-nums" data-design-text-token="mono-sm">+2 dB</span>
+        </label>
+        <label class="grid grid-cols-[52px_1fr_44px] items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">910 Hz</span>
+          <input type="range" min="-12" max="12" value="0" class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest accent-light-primary-container dark:accent-dark-primary-container">
+          <span class="font-mono text-mono-sm text-right tabular-nums" data-design-text-token="mono-sm">0 dB</span>
+        </label>
+        <label class="grid grid-cols-[52px_1fr_44px] items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3.6 kHz</span>
+          <input type="range" min="-12" max="12" value="3" class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest accent-light-primary-container dark:accent-dark-primary-container">
+          <span class="font-mono text-mono-sm text-right tabular-nums" data-design-text-token="mono-sm">+3 dB</span>
+        </label>
+        <label class="grid grid-cols-[52px_1fr_44px] items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14 kHz</span>
+          <input type="range" min="-12" max="12" value="5" class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest accent-light-primary-container dark:accent-dark-primary-container">
+          <span class="font-mono text-mono-sm text-right tabular-nums" data-design-text-token="mono-sm">+5 dB</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Bibliothèque -->
+    <section id="m-panel-library" role="tabpanel" aria-labelledby="m-tab-library" hidden class="flex-1 flex flex-col gap-gutter-sm justify-center">
+      <div class="flex items-center justify-between mb-gutter-xs">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Bibliothèque</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 pistes</span>
+      </div>
+      <div role="button" tabindex="0" data-mtrack="0" class="m-track p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-primary dark:border-dark-primary flex items-center gap-gutter-sm cursor-pointer">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrASpw3dZpfDT10hUYIgd73q81WjXkIOpWcDWo9RfH71BXT0RntVOJSjB1U2Yn69M3V8a7-JBhkqLzGAm6EQkmNt0gGpglTGdowtp-dY8D_ld-OFNnn1twRVhahOTkchQwFh7gPwp0IA6GuI_N1_zNTlcxz8pdMiipErp8WF2_3X0T5mXOv_bB-2YczRePhPmBLvs4Oy3Ey3ro43p0KbJ1Qh6wb9l3yMdS3WRor7z_K7td7FMMPwpSZU895Xh3H6c6I" alt="Pochette Nuit Électrique" class="w-11 h-11 rounded-sm object-cover shrink-0">
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Nuit Électrique</span>
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtu5rGRFy591E6SsCBcLvhNWY0_DRg5zXe8yS16fhBYd2SXHCTsn5tKLbq8DUNVYkFDABISGYhZADcHfVaUgECNmhnd1cT5dB_vGuj8GjCV5PodIin-q0OmfcHfpxU4oXUTy4QawK5a9PcCDKmTnfu3sfLG1ch3vKEGdkJkZOeMeShvhnF0CDR5sPS6aX1HRAbp1eksJmziExIIFjB5M9_SVHmF3FeDKRsxJxLD_RIP73NY253khHZ8sjvdYc" alt="Portrait de Klara Vance" class="w-5 h-5 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-md">Klara Vance · FLAC</span>
+          </div>
+        </div>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">03:48</span>
+      </div>
+      <div role="button" tabindex="0" data-mtrack="1" class="m-track p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm cursor-pointer">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmuY9nzW8lv66g4cWDMNXUU_7cNgICpDE47uD1vL_GX-VFek2Rm4eguLDucmBMG63xwUWFZJSfqBJD4pfv__z2Tptq8lqCz-TQdDk7_UaEBYn2ILjYCq0vnNCk4KEIzFe5vPAS3HX8y3wHV_NXOmB53Pa13SX5B5FXCIl6mWorF6zK7IEbs2P0PJHC9QFXlFQIDT---MuGQH70N4o-9LoZh_ra4ux30q_HirocfapN2WIS29UeBs2VuEm2FL7d6w" alt="Pochette Horizons Solaires" class="w-11 h-11 rounded-sm object-cover shrink-0">
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Horizons Solaires</span>
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsFqVSsOW0HnGGT_MdcKEjmSCH82t6l0jeouS36OyyJSXidbD3d8En6T006OiPSrFkOcAVL3Y5ZQ1R_ZRKB14ar5Oa7THLveOXzYvjoNSYFrqZKmaGwJItO8N0akOTyMU_2UYxge7hL52hnuByEImcQtFbeIWSQdaWPjUfS52QN8Bh1CPxFXAwZeTapn1UFIdOS5jiwIvcprpnSbacBYlGkP_bloCr-grXQrRMJPm_um9RIAUJ48OhHKEA" alt="Portrait de Léo Moreau" class="w-5 h-5 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-md">Léo Moreau · Streaming</span>
+          </div>
+        </div>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">04:15</span>
+      </div>
+      <div role="button" tabindex="0" data-mtrack="2" class="m-track p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm cursor-pointer">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzldfn1aApvLDURLmfKJxG5zF2aINDtPKzQIyeCYkDwJSwiCI2pULFAVo7eY6wHGgNYukpBYvass7ibUM1PnFryuonaUfymHrTDvGHpBBRKcfLXAv34Bylmw2hdP33A0fg89gJRlYOoNaQiq_jLZ6ZJxBgfxjbQMJnqJvEtRPx5Pg4Khmsr74BjiAlzEb9XZrwwvn3ga6wihxM2mbEeuZdxbHM-wG1bDYt39LvXTEVAaiUdjMu3q69AedqWdM" alt="Pochette Onde Boréale" class="w-11 h-11 rounded-sm object-cover shrink-0">
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Onde Boréale</span>
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgar-TRlG6JXypOaxRPw0w2t35ugyx5cXWQRsM8Ct9WlMLX3eEI-y_9e74ClqzK0MPtj74xpJ68xWQTLR_oySEuhSKd6rhJY9IhsvwGEbeHBwO0SYf3WGRzsccr6qE43cNDGingCvcELUJow6I4bbQ12P3LHNdQNh0pkkY5lTSu-U2DuKswQeAdlc8yus7CR6UEXBKNFN54i8MtnYdReW3JtPD5HRcvGUQT17UIBed3Wlv4Sgy6qb1" alt="Portrait de Solène" class="w-5 h-5 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-md">Solène · WAV</span>
+          </div>
+        </div>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">03:22</span>
+      </div>
+      <div role="button" tabindex="0" data-mtrack="3" class="m-track p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm cursor-pointer">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBF3adfyc-QgPRosOZr7trUNiKqQM3EyYzizwFQWhKmen-PxpLcyGjUX4-XyjdO-nPypVeTikH81pLda7qLPn3KuF_P1pn8eXbQvhQy38-nDspoVSXQpd80gkYRglakgftKiA82qC9_eYWFoQL1GDNz9LXKx5ClMxgVaHxqeYA2nPQI4CQwBFqHfz8a5Bt-Bpgu2R9S0hcQHkbVzD-qUldRXLdv3MS_q6_kQbiA2SaI1lg00uB3EdSYSVBn" alt="Pochette Écho Cobalt" class="w-11 h-11 rounded-sm object-cover shrink-0">
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Écho Cobalt</span>
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCm-65rj8oeEK_grUI6l6474TKnCbFcqr5GxONJkW1Ohh10J9M6xt1cCRAjzMBdQGiqLGryLF2ibG_wk94RwNtrNnCMieUxYnSY1qcRnnKlAlRItrm-YZcB-AOjZxBna6MDuhCK1NwiL-8rC1LOqr8SpYI-FCmLnEaoqGIV3oQWqwF5BMB0q-qyJJsuqlEI4MiWUBnpX5BOUFYbZqRV0p_6tH-jJv9aAyfLtCjz4LnOTSltqCvJWBPt" alt="Portrait de Yanis K." class="w-5 h-5 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-md">Yanis K. · Streaming</span>
+          </div>
+        </div>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">05:04</span>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Tabs -->
+    <nav aria-label="Navigation mobile" role="tablist" class="relative z-10 grid grid-cols-4 p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant gap-gutter-xs">
+      <button role="tab" id="m-tab-player" aria-selected="true" aria-controls="m-panel-player" tabindex="0" class="m-tab flex flex-col items-center py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lecteur</span>
+      </button>
+      <button role="tab" id="m-tab-lyrics" aria-selected="false" aria-controls="m-panel-lyrics" tabindex="-1" class="m-tab flex flex-col items-center py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">lyrics</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Paroles</span>
+      </button>
+      <button role="tab" id="m-tab-eq" aria-selected="false" aria-controls="m-panel-eq" tabindex="-1" class="m-tab flex flex-col items-center py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Égaliseur</span>
+      </button>
+      <button role="tab" id="m-tab-library" aria-selected="false" aria-controls="m-panel-library" tabindex="-1" class="m-tab flex flex-col items-center py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_music</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Biblio</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="a693c4a997555185===../../images/cover_nuit_electrique.jpg|||3517eaadf30edef8===../../images/artist_klara_vance.jpg|||feaa5a65b7d575c4===../../images/cover_solaris_horizon.jpg|||1ed6e0612b2ba0da===../../images/artist_leo_moreau.jpg|||ce5d1d19a03aa417===../../images/cover_aurora_pulse.jpg|||206a212c520eb67a===../../images/artist_solene.jpg|||579124243a895788===../../images/cover_cobalt_echo.jpg|||1264e00e172f073c===../../images/artist_yanis_k.jpg">
+    (function () {
+      const tracks = [
+        { title: 'Nuit Électrique', artist: 'Klara Vance · FLAC 24-bit', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrASpw3dZpfDT10hUYIgd73q81WjXkIOpWcDWo9RfH71BXT0RntVOJSjB1U2Yn69M3V8a7-JBhkqLzGAm6EQkmNt0gGpglTGdowtp-dY8D_ld-OFNnn1twRVhahOTkchQwFh7gPwp0IA6GuI_N1_zNTlcxz8pdMiipErp8WF2_3X0T5mXOv_bB-2YczRePhPmBLvs4Oy3Ey3ro43p0KbJ1Qh6wb9l3yMdS3WRor7z_K7td7FMMPwpSZU895Xh3H6c6I', artistAvatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBtu5rGRFy591E6SsCBcLvhNWY0_DRg5zXe8yS16fhBYd2SXHCTsn5tKLbq8DUNVYkFDABISGYhZADcHfVaUgECNmhnd1cT5dB_vGuj8GjCV5PodIin-q0OmfcHfpxU4oXUTy4QawK5a9PcCDKmTnfu3sfLG1ch3vKEGdkJkZOeMeShvhnF0CDR5sPS6aX1HRAbp1eksJmziExIIFjB5M9_SVHmF3FeDKRsxJxLD_RIP73NY253khHZ8sjvdYc', duration: 228 },
+        { title: 'Horizons Solaires', artist: 'Léo Moreau · Streaming', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCmuY9nzW8lv66g4cWDMNXUU_7cNgICpDE47uD1vL_GX-VFek2Rm4eguLDucmBMG63xwUWFZJSfqBJD4pfv__z2Tptq8lqCz-TQdDk7_UaEBYn2ILjYCq0vnNCk4KEIzFe5vPAS3HX8y3wHV_NXOmB53Pa13SX5B5FXCIl6mWorF6zK7IEbs2P0PJHC9QFXlFQIDT---MuGQH70N4o-9LoZh_ra4ux30q_HirocfapN2WIS29UeBs2VuEm2FL7d6w', artistAvatar: 'https://lh3.googleusercontent.com/aida/ALJJyrDsFqVSsOW0HnGGT_MdcKEjmSCH82t6l0jeouS36OyyJSXidbD3d8En6T006OiPSrFkOcAVL3Y5ZQ1R_ZRKB14ar5Oa7THLveOXzYvjoNSYFrqZKmaGwJItO8N0akOTyMU_2UYxge7hL52hnuByEImcQtFbeIWSQdaWPjUfS52QN8Bh1CPxFXAwZeTapn1UFIdOS5jiwIvcprpnSbacBYlGkP_bloCr-grXQrRMJPm_um9RIAUJ48OhHKEA', duration: 255 },
+        { title: 'Onde Boréale', artist: 'Solène · WAV 24-bit', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCzldfn1aApvLDURLmfKJxG5zF2aINDtPKzQIyeCYkDwJSwiCI2pULFAVo7eY6wHGgNYukpBYvass7ibUM1PnFryuonaUfymHrTDvGHpBBRKcfLXAv34Bylmw2hdP33A0fg89gJRlYOoNaQiq_jLZ6ZJxBgfxjbQMJnqJvEtRPx5Pg4Khmsr74BjiAlzEb9XZrwwvn3ga6wihxM2mbEeuZdxbHM-wG1bDYt39LvXTEVAaiUdjMu3q69AedqWdM', artistAvatar: 'https://lh3.googleusercontent.com/aida/ALJJyrDgar-TRlG6JXypOaxRPw0w2t35ugyx5cXWQRsM8Ct9WlMLX3eEI-y_9e74ClqzK0MPtj74xpJ68xWQTLR_oySEuhSKd6rhJY9IhsvwGEbeHBwO0SYf3WGRzsccr6qE43cNDGingCvcELUJow6I4bbQ12P3LHNdQNh0pkkY5lTSu-U2DuKswQeAdlc8yus7CR6UEXBKNFN54i8MtnYdReW3JtPD5HRcvGUQT17UIBed3Wlv4Sgy6qb1', duration: 202 },
+        { title: 'Écho Cobalt', artist: 'Yanis K. · Streaming', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBF3adfyc-QgPRosOZr7trUNiKqQM3EyYzizwFQWhKmen-PxpLcyGjUX4-XyjdO-nPypVeTikH81pLda7qLPn3KuF_P1pn8eXbQvhQy38-nDspoVSXQpd80gkYRglakgftKiA82qC9_eYWFoQL1GDNz9LXKx5ClMxgVaHxqeYA2nPQI4CQwBFqHfz8a5Bt-Bpgu2R9S0hcQHkbVzD-qUldRXLdv3MS_q6_kQbiA2SaI1lg00uB3EdSYSVBn', artistAvatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCm-65rj8oeEK_grUI6l6474TKnCbFcqr5GxONJkW1Ohh10J9M6xt1cCRAjzMBdQGiqLGryLF2ibG_wk94RwNtrNnCMieUxYnSY1qcRnnKlAlRItrm-YZcB-AOjZxBna6MDuhCK1NwiL-8rC1LOqr8SpYI-FCmLnEaoqGIV3oQWqwF5BMB0q-qyJJsuqlEI4MiWUBnpX5BOUFYbZqRV0p_6tH-jJv9aAyfLtCjz4LnOTSltqCvJWBPt', duration: 304 }
+      ];
+      const themes = {
+        crimson: { accent: '#2563EB', dark: true },
+        amber: { accent: '#E86F2C', dark: true },
+        emerald: { accent: '#10B981', dark: true },
+        ivory: { accent: '#B80035', dark: false }
+      };
+
+      let isPlaying = true;
+      let currentAccent = '#2563EB';
+      let phase = 0;
+      let idx = 0;
+      let mTime = 102;
+      const shell = document.getElementById('mobile-shell');
+      const playIcon = document.getElementById('m-play-icon');
+      const mProgress = document.getElementById('m-progress');
+      const mTimeCur = document.getElementById('m-time-cur');
+      const mTimeTot = document.getElementById('m-time-tot');
+      const canvas = document.getElementById('m-visualizer');
+      const ctx = canvas.getContext('2d');
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      document.getElementById('m-play').addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        shell.classList.toggle('is-playing', isPlaying);
+      });
+
+      mProgress.addEventListener('input', (e) => {
+        mTime = Number(e.target.value);
+        mTimeCur.textContent = formatTime(mTime);
+      });
+
+      setInterval(() => {
+        if (!isPlaying) return;
+        const maxDur = tracks[idx].duration;
+        mTime = mTime >= maxDur ? 0 : mTime + 1;
+        mProgress.value = mTime;
+        mTimeCur.textContent = formatTime(mTime);
+      }, 1000);
+
+      function seekMobile(delta) {
+        const maxDur = tracks[idx].duration;
+        mTime = Math.max(0, Math.min(maxDur, mTime + delta));
+        mProgress.value = mTime;
+        mTimeCur.textContent = formatTime(mTime);
+      }
+      document.getElementById('m-rew-10').addEventListener('click', () => seekMobile(-10));
+      document.getElementById('m-fwd-10').addEventListener('click', () => seekMobile(10));
+
+      document.querySelectorAll('.m-theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = themes[btn.dataset.theme];
+          currentAccent = t.accent;
+          document.documentElement.style.setProperty('--auralis-accent', t.accent);
+          document.documentElement.classList.toggle('dark', t.dark);
+          document.querySelectorAll('.m-theme-btn').forEach(b => b.classList.remove('ring-2', 'ring-light-on-surface', 'dark:ring-dark-on-surface'));
+          btn.classList.add('ring-2', 'ring-light-on-surface', 'dark:ring-dark-on-surface');
+        });
+      });
+
+      document.querySelectorAll('.m-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.m-tab').forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+            t.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          tab.classList.add('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+          const target = tab.getAttribute('aria-controls');
+          ['m-panel-player', 'm-panel-lyrics', 'm-panel-eq', 'm-panel-library'].forEach(id => {
+            document.getElementById(id).hidden = id !== target;
+          });
+        });
+      });
+
+      function setTrack(newIdx) {
+        idx = (newIdx + tracks.length) % tracks.length;
+        const tr = tracks[idx];
+        document.getElementById('m-title').textContent = tr.title;
+        document.getElementById('m-artist').textContent = tr.artist;
+        const mAvatar = document.getElementById('m-artist-avatar');
+        if (mAvatar) {
+          mAvatar.src = tr.artistAvatar;
+          mAvatar.alt = 'Portrait de ' + tr.artist.split(' · ')[0];
+        }
+        const mBg = document.getElementById('m-artist-bg');
+        if (mBg) {
+          mBg.src = tr.artistAvatar;
+          mBg.alt = 'Arrière-plan de ' + tr.artist.split(' · ')[0];
+        }
+        mProgress.max = tr.duration;
+        mTime = 0;
+        mProgress.value = 0;
+        mTimeCur.textContent = '00:00';
+        mTimeTot.textContent = formatTime(tr.duration);
+      }
+      document.getElementById('m-prev').addEventListener('click', () => setTrack(idx - 1));
+      document.getElementById('m-next').addEventListener('click', () => setTrack(idx + 1));
+      document.querySelectorAll('.m-track').forEach(el => {
+        el.addEventListener('click', () => {
+          setTrack(Number(el.dataset.mtrack));
+          document.getElementById('m-tab-player').click();
+        });
+      });
+
+      const edgeModes = ['flux', 'bars', 'particles', 'ripples'];
+      const edgeLabels = { flux: 'Bords: Flux', bars: 'Bords: Barres', particles: 'Bords: Particules', ripples: 'Bords: Ondes' };
+      let edgeModeIdx = 0;
+      const edgeCanvas = document.getElementById('m-edge-canvas');
+      const ectx = edgeCanvas.getContext('2d');
+      const edgeBeams = document.getElementById('m-edge-flux-beams');
+
+      let mSpeedList = [1.0, 1.25, 1.5, 0.85];
+      let mSpeedIdx = 0;
+      let mSpeed = 1.0;
+      let mSpatialOn = true;
+      let mSleepModes = ['Off', '15m', '30m', '60m'];
+      let mSleepIdx = 0;
+
+      document.getElementById('m-spatial-btn').addEventListener('click', (e) => {
+        mSpatialOn = !mSpatialOn;
+        e.currentTarget.setAttribute('aria-pressed', String(mSpatialOn));
+        document.getElementById('m-spatial-label').textContent = mSpatialOn ? 'Spatial 3D' : 'Stéréo';
+        e.currentTarget.classList.toggle('bg-light-primary-container', mSpatialOn);
+        e.currentTarget.classList.toggle('dark:bg-dark-primary-container', mSpatialOn);
+        e.currentTarget.classList.toggle('text-light-on-primary-container', mSpatialOn);
+        e.currentTarget.classList.toggle('dark:text-dark-on-primary-container', mSpatialOn);
+        e.currentTarget.classList.toggle('bg-light-surface-container', !mSpatialOn);
+        e.currentTarget.classList.toggle('dark:bg-dark-surface-container', !mSpatialOn);
+        e.currentTarget.classList.toggle('border', !mSpatialOn);
+        e.currentTarget.classList.toggle('border-light-outline-variant', !mSpatialOn);
+        e.currentTarget.classList.toggle('dark:border-dark-outline-variant', !mSpatialOn);
+        e.currentTarget.classList.toggle('text-light-on-surface-variant', !mSpatialOn);
+        e.currentTarget.classList.toggle('dark:text-dark-on-surface-variant', !mSpatialOn);
+      });
+
+      document.getElementById('m-speed-btn').addEventListener('click', () => {
+        mSpeedIdx = (mSpeedIdx + 1) % mSpeedList.length;
+        mSpeed = mSpeedList[mSpeedIdx];
+        document.getElementById('m-speed-label').textContent = mSpeed.toFixed(mSpeed === 1 || mSpeed === 1.5 ? 1 : 2) + 'x';
+      });
+
+      document.getElementById('m-sleep-btn').addEventListener('click', () => {
+        mSleepIdx = (mSleepIdx + 1) % mSleepModes.length;
+        document.getElementById('m-sleep-label').textContent = mSleepModes[mSleepIdx];
+      });
+
+      function resizeEdge() {
+        edgeCanvas.width = window.innerWidth;
+        edgeCanvas.height = window.innerHeight;
+      }
+      resizeEdge();
+      window.addEventListener('resize', resizeEdge);
+
+      document.getElementById('m-edge-cycle').addEventListener('click', (e) => {
+        edgeModeIdx = (edgeModeIdx + 1) % edgeModes.length;
+        const mode = edgeModes[edgeModeIdx];
+        e.currentTarget.textContent = edgeLabels[mode];
+        edgeBeams.hidden = mode !== 'flux';
+      });
+
+      function loop() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        if (isPlaying) phase += 0.09 * mSpeed;
+        const amp = isPlaying ? (mSpatialOn ? 1.05 : 0.85) : 0.2;
+        ctx.fillStyle = currentAccent;
+        ctx.shadowColor = currentAccent;
+        ctx.shadowBlur = isPlaying ? 10 : 0;
+        const count = 28;
+        const gap = 3;
+        const bw = (w - gap * (count - 1)) / count;
+        for (let i = 0; i < count; i++) {
+          const n = Math.sin(phase + i * 0.4) * 0.5 + Math.cos(phase * 1.3 - i * 0.25) * 0.5;
+          const bh = Math.max(6, (0.25 + Math.abs(n) * 0.7) * h * amp);
+          ctx.beginPath();
+          ctx.roundRect(i * (bw + gap), (h - bh) / 2, bw, bh, 2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        // Perimeter Edge Canvas Animation
+        const ew = edgeCanvas.width;
+        const eh = edgeCanvas.height;
+        ectx.clearRect(0, 0, ew, eh);
+        const emode = edgeModes[edgeModeIdx];
+        if (isPlaying && emode === 'bars') {
+          ectx.fillStyle = currentAccent;
+          const hCount = 26;
+          const hStep = ew / hCount;
+          for (let i = 0; i < hCount; i++) {
+            const len = 4 + Math.abs(Math.sin(phase * 1.2 + i * 0.45)) * 14;
+            ectx.fillRect(i * hStep + 2, 0, Math.max(2, hStep - 6), len);
+            ectx.fillRect(i * hStep + 2, eh - len, Math.max(2, hStep - 6), len);
+          }
+          const vCount = 42;
+          const vStep = eh / vCount;
+          for (let i = 0; i < vCount; i++) {
+            const len = 4 + Math.abs(Math.cos(phase * 1.1 + i * 0.35)) * 14;
+            ectx.fillRect(0, i * vStep + 2, len, Math.max(2, vStep - 6));
+            ectx.fillRect(ew - len, i * vStep + 2, len, Math.max(2, vStep - 6));
+          }
+        } else if (isPlaying && emode === 'particles') {
+          ectx.fillStyle = currentAccent;
+          const pCount = 28;
+          const perim = 2 * (ew + eh);
+          for (let i = 0; i < pCount; i++) {
+            const dist = ((phase * 48 + (i * perim) / pCount) % perim);
+            let px = 0, py = 0;
+            if (dist < ew) { px = dist; py = 4 + Math.sin(phase + i) * 3; }
+            else if (dist < ew + eh) { px = ew - 4 - Math.sin(phase + i) * 3; py = dist - ew; }
+            else if (dist < 2 * ew + eh) { px = ew - (dist - ew - eh); py = eh - 4 - Math.sin(phase + i) * 3; }
+            else { px = 4 + Math.sin(phase + i) * 3; py = eh - (dist - 2 * ew - eh); }
+            const r = 2 + Math.abs(Math.sin(phase * 1.5 + i)) * 2.5;
+            ectx.beginPath();
+            ectx.arc(px, py, r, 0, Math.PI * 2);
+            ectx.fill();
+          }
+        } else if (isPlaying && emode === 'ripples') {
+          ectx.strokeStyle = currentAccent;
+          ectx.lineWidth = 2;
+          const corners = [[0, 0], [ew, 0], [0, eh], [ew, eh]];
+          for (let c = 0; c < corners.length; c++) {
+            for (let rw = 0; rw < 3; rw++) {
+              const prog = ((phase * 0.35 + rw * 0.33 + c * 0.15) % 1);
+              const rad = 16 + prog * 110;
+              ectx.globalAlpha = (1 - prog) * 0.55;
+              ectx.beginPath();
+              ectx.arc(corners[c][0], corners[c][1], rad, 0, Math.PI * 2);
+              ectx.stroke();
+            }
+          }
+          ectx.globalAlpha = 1;
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auralis — Fiche Artiste Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2563EB',
+        'theme-amber': '#E86F2C',
+        'theme-emerald': '#10B981',
+        'theme-cobalt': '#2563EB',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'beat-pulse': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'beat-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'beat-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col justify-between bg-light-surface dark:bg-dark-surface p-gutter-lg gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button type="button" onclick="window.location.href=&#39;../library-mobile/AuralisLibraryMobile.html&#39;" aria-label="Retour" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Fiche Artiste</span>
+        <button id="m-follow-btn" type="button" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">Suivi</button>
+      </div>
+
+      <!-- Artist Switcher Chips -->
+      <div class="grid grid-cols-4 gap-gutter-xs" role="group" aria-label="Sélectionner un artiste">
+        <button type="button" data-martist="klara" class="m-artist-chip py-gutter-xs px-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm truncate" data-design-text-token="label-sm">Klara</button>
+        <button type="button" data-martist="leo" class="m-artist-chip py-gutter-xs px-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm truncate" data-design-text-token="label-sm">Léo</button>
+        <button type="button" data-martist="solene" class="m-artist-chip py-gutter-xs px-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm truncate" data-design-text-token="label-sm">Solène</button>
+        <button type="button" data-martist="yanis" class="m-artist-chip py-gutter-xs px-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm truncate" data-design-text-token="label-sm">Yanis</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Artist Hero Card -->
+      <section class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-md">
+        <img id="m-artist-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBtu5rGRFy591E6SsCBcLvhNWY0_DRg5zXe8yS16fhBYd2SXHCTsn5tKLbq8DUNVYkFDABISGYhZADcHfVaUgECNmhnd1cT5dB_vGuj8GjCV5PodIin-q0OmfcHfpxU4oXUTy4QawK5a9PcCDKmTnfu3sfLG1ch3vKEGdkJkZOeMeShvhnF0CDR5sPS6aX1HRAbp1eksJmziExIIFjB5M9_SVHmF3FeDKRsxJxLD_RIP73NY253khHZ8sjvdYc" alt="Portrait de Klara Vance" class="w-20 h-20 rounded-full object-cover border-2 border-light-primary dark:border-dark-primary shrink-0">
+        <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span id="m-artist-genre" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary truncate" data-design-text-token="mono-sm">SYNTH-WAVE · LYON</span>
+          </div>
+          <h1 id="m-artist-name" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="display-lg-mobile">Klara Vance</h1>
+          <span id="m-artist-stats" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">482k auditeurs · FLAC 24-bit</span>
+        </div>
+      </section>
+
+      <!-- Biography -->
+      <section class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Biographie</h2>
+        <p id="m-artist-bio" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Compositrice électro-acoustique basée à Lyon, Klara Vance sculpte ses morceaux sur synthétiseurs analogiques et bandes magnétiques en 24-bit.
+        </p>
+      </section>
+
+      <!-- Top Tracks -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Titres populaires</h2>
+        <div id="m-artist-tracks" class="flex flex-col gap-gutter-xs"></div>
+      </section>
+
+      <!-- Discography -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Discographie</h2>
+        <div id="m-artist-disco" class="grid grid-cols-2 gap-gutter-sm items-stretch"></div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (Shared Shell) -->
+    <nav aria-label="Navigation mobile" class="grid grid-cols-4 p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant gap-gutter-xs">
+      <button type="button" onclick="window.location.href=&#39;../player-mobile/AuralisMobile.html&#39;" class="flex flex-col items-center py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lecteur</span>
+      </button>
+      <button type="button" onclick="window.location.href=&#39;../discover-mobile/AuralisDiscoverMobile.html&#39;" class="flex flex-col items-center py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">lyrics</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Paroles</span>
+      </button>
+      <button type="button" onclick="window.location.href=&#39;../library-mobile/AuralisLibraryMobile.html&#39;" class="flex flex-col items-center py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_music</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Biblio</span>
+      </button>
+      <button type="button" onclick="window.location.href=&#39;../equalizer-mobile/AuralisEqualizerMobile.html&#39;" class="flex flex-col items-center py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Égaliseur</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="3517eaadf30edef8===../../images/artist_klara_vance.jpg|||a693c4a997555185===../../images/cover_nuit_electrique.jpg|||a693c4a997555185===../../images/cover_nuit_electrique.jpg|||a693c4a997555185===../../images/cover_nuit_electrique.jpg|||579124243a895788===../../images/cover_cobalt_echo.jpg|||1ed6e0612b2ba0da===../../images/artist_leo_moreau.jpg|||feaa5a65b7d575c4===../../images/cover_solaris_horizon.jpg|||feaa5a65b7d575c4===../../images/cover_solaris_horizon.jpg|||feaa5a65b7d575c4===../../images/cover_solaris_horizon.jpg|||a693c4a997555185===../../images/cover_nuit_electrique.jpg|||206a212c520eb67a===../../images/artist_solene.jpg|||ce5d1d19a03aa417===../../images/cover_aurora_pulse.jpg|||ce5d1d19a03aa417===../../images/cover_aurora_pulse.jpg|||ce5d1d19a03aa417===../../images/cover_aurora_pulse.jpg|||feaa5a65b7d575c4===../../images/cover_solaris_horizon.jpg|||1264e00e172f073c===../../images/artist_yanis_k.jpg|||579124243a895788===../../images/cover_cobalt_echo.jpg|||579124243a895788===../../images/cover_cobalt_echo.jpg|||579124243a895788===../../images/cover_cobalt_echo.jpg|||a693c4a997555185===../../images/cover_nuit_electrique.jpg">
+    (function () {
+      const artists = {
+        klara: {
+          name: 'Klara Vance',
+          genre: 'SYNTH-WAVE · LYON',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBtu5rGRFy591E6SsCBcLvhNWY0_DRg5zXe8yS16fhBYd2SXHCTsn5tKLbq8DUNVYkFDABISGYhZADcHfVaUgECNmhnd1cT5dB_vGuj8GjCV5PodIin-q0OmfcHfpxU4oXUTy4QawK5a9PcCDKmTnfu3sfLG1ch3vKEGdkJkZOeMeShvhnF0CDR5sPS6aX1HRAbp1eksJmziExIIFjB5M9_SVHmF3FeDKRsxJxLD_RIP73NY253khHZ8sjvdYc',
+          stats: '482k auditeurs · FLAC 24-bit',
+          bio: 'Compositrice électro-acoustique basée à Lyon, Klara Vance sculpte ses morceaux sur synthétiseurs analogiques et bandes magnétiques en 24-bit.',
+          tracks: [
+            { title: 'Nuit Électrique', meta: 'FLAC 24-bit', duration: '03:48', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrASpw3dZpfDT10hUYIgd73q81WjXkIOpWcDWo9RfH71BXT0RntVOJSjB1U2Yn69M3V8a7-JBhkqLzGAm6EQkmNt0gGpglTGdowtp-dY8D_ld-OFNnn1twRVhahOTkchQwFh7gPwp0IA6GuI_N1_zNTlcxz8pdMiipErp8WF2_3X0T5mXOv_bB-2YczRePhPmBLvs4Oy3Ey3ro43p0KbJ1Qh6wb9l3yMdS3WRor7z_K7td7FMMPwpSZU895Xh3H6c6I' },
+            { title: 'Tension Nocturne', meta: 'FLAC 24-bit', duration: '04:12', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrASpw3dZpfDT10hUYIgd73q81WjXkIOpWcDWo9RfH71BXT0RntVOJSjB1U2Yn69M3V8a7-JBhkqLzGAm6EQkmNt0gGpglTGdowtp-dY8D_ld-OFNnn1twRVhahOTkchQwFh7gPwp0IA6GuI_N1_zNTlcxz8pdMiipErp8WF2_3X0T5mXOv_bB-2YczRePhPmBLvs4Oy3Ey3ro43p0KbJ1Qh6wb9l3yMdS3WRor7z_K7td7FMMPwpSZU895Xh3H6c6I' }
+          ],
+          disco: [
+            { title: 'Session Analogique', year: '2025 · Album', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrASpw3dZpfDT10hUYIgd73q81WjXkIOpWcDWo9RfH71BXT0RntVOJSjB1U2Yn69M3V8a7-JBhkqLzGAm6EQkmNt0gGpglTGdowtp-dY8D_ld-OFNnn1twRVhahOTkchQwFh7gPwp0IA6GuI_N1_zNTlcxz8pdMiipErp8WF2_3X0T5mXOv_bB-2YczRePhPmBLvs4Oy3Ey3ro43p0KbJ1Qh6wb9l3yMdS3WRor7z_K7td7FMMPwpSZU895Xh3H6c6I' },
+            { title: 'Ondes Magnétiques', year: '2024 · EP', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBF3adfyc-QgPRosOZr7trUNiKqQM3EyYzizwFQWhKmen-PxpLcyGjUX4-XyjdO-nPypVeTikH81pLda7qLPn3KuF_P1pn8eXbQvhQy38-nDspoVSXQpd80gkYRglakgftKiA82qC9_eYWFoQL1GDNz9LXKx5ClMxgVaHxqeYA2nPQI4CQwBFqHfz8a5Bt-Bpgu2R9S0hcQHkbVzD-qUldRXLdv3MS_q6_kQbiA2SaI1lg00uB3EdSYSVBn' }
+          ]
+        },
+        leo: {
+          name: 'Léo Moreau',
+          genre: 'SOUL · PARIS',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsFqVSsOW0HnGGT_MdcKEjmSCH82t6l0jeouS36OyyJSXidbD3d8En6T006OiPSrFkOcAVL3Y5ZQ1R_ZRKB14ar5Oa7THLveOXzYvjoNSYFrqZKmaGwJItO8N0akOTyMU_2UYxge7hL52hnuByEImcQtFbeIWSQdaWPjUfS52QN8Bh1CPxFXAwZeTapn1UFIdOS5jiwIvcprpnSbacBYlGkP_bloCr-grXQrRMJPm_um9RIAUJ48OhHKEA',
+          stats: '615k auditeurs · HI-RES',
+          bio: 'Chanteur et multi-instrumentiste parisien, Léo Moreau mêle guitares vintage, orgues Rhodes et orchestrations solaires pensées pour le casque.',
+          tracks: [
+            { title: 'Horizons Solaires', meta: 'STREAM HI-RES', duration: '04:15', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCmuY9nzW8lv66g4cWDMNXUU_7cNgICpDE47uD1vL_GX-VFek2Rm4eguLDucmBMG63xwUWFZJSfqBJD4pfv__z2Tptq8lqCz-TQdDk7_UaEBYn2ILjYCq0vnNCk4KEIzFe5vPAS3HX8y3wHV_NXOmB53Pa13SX5B5FXCIl6mWorF6zK7IEbs2P0PJHC9QFXlFQIDT---MuGQH70N4o-9LoZh_ra4ux30q_HirocfapN2WIS29UeBs2VuEm2FL7d6w' },
+            { title: 'Ligne d\'Or', meta: 'FLAC 24-bit', duration: '03:54', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCmuY9nzW8lv66g4cWDMNXUU_7cNgICpDE47uD1vL_GX-VFek2Rm4eguLDucmBMG63xwUWFZJSfqBJD4pfv__z2Tptq8lqCz-TQdDk7_UaEBYn2ILjYCq0vnNCk4KEIzFe5vPAS3HX8y3wHV_NXOmB53Pa13SX5B5FXCIl6mWorF6zK7IEbs2P0PJHC9QFXlFQIDT---MuGQH70N4o-9LoZh_ra4ux30q_HirocfapN2WIS29UeBs2VuEm2FL7d6w' }
+          ],
+          disco: [
+            { title: 'Horizons Solaires', year: '2025 · Album', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCmuY9nzW8lv66g4cWDMNXUU_7cNgICpDE47uD1vL_GX-VFek2Rm4eguLDucmBMG63xwUWFZJSfqBJD4pfv__z2Tptq8lqCz-TQdDk7_UaEBYn2ILjYCq0vnNCk4KEIzFe5vPAS3HX8y3wHV_NXOmB53Pa13SX5B5FXCIl6mWorF6zK7IEbs2P0PJHC9QFXlFQIDT---MuGQH70N4o-9LoZh_ra4ux30q_HirocfapN2WIS29UeBs2VuEm2FL7d6w' },
+            { title: 'Solaire Live', year: '2023 · Concert', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrASpw3dZpfDT10hUYIgd73q81WjXkIOpWcDWo9RfH71BXT0RntVOJSjB1U2Yn69M3V8a7-JBhkqLzGAm6EQkmNt0gGpglTGdowtp-dY8D_ld-OFNnn1twRVhahOTkchQwFh7gPwp0IA6GuI_N1_zNTlcxz8pdMiipErp8WF2_3X0T5mXOv_bB-2YczRePhPmBLvs4Oy3Ey3ro43p0KbJ1Qh6wb9l3yMdS3WRor7z_K7td7FMMPwpSZU895Xh3H6c6I' }
+          ]
+        },
+        solene: {
+          name: 'Solène',
+          genre: 'AMBIENT · NANTES',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDgar-TRlG6JXypOaxRPw0w2t35ugyx5cXWQRsM8Ct9WlMLX3eEI-y_9e74ClqzK0MPtj74xpJ68xWQTLR_oySEuhSKd6rhJY9IhsvwGEbeHBwO0SYf3WGRzsccr6qE43cNDGingCvcELUJow6I4bbQ12P3LHNdQNh0pkkY5lTSu-U2DuKswQeAdlc8yus7CR6UEXBKNFN54i8MtnYdReW3JtPD5HRcvGUQT17UIBed3Wlv4Sgy6qb1',
+          stats: '328k auditeurs · WAV',
+          bio: 'Voix cristalline de la scène ambiante française, Solène enregistre ses nappes vocales et percussions organiques en haute définition.',
+          tracks: [
+            { title: 'Onde Boréale', meta: 'WAV 24-bit', duration: '03:22', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCzldfn1aApvLDURLmfKJxG5zF2aINDtPKzQIyeCYkDwJSwiCI2pULFAVo7eY6wHGgNYukpBYvass7ibUM1PnFryuonaUfymHrTDvGHpBBRKcfLXAv34Bylmw2hdP33A0fg89gJRlYOoNaQiq_jLZ6ZJxBgfxjbQMJnqJvEtRPx5Pg4Khmsr74BjiAlzEb9XZrwwvn3ga6wihxM2mbEeuZdxbHM-wG1bDYt39LvXTEVAaiUdjMu3q69AedqWdM' },
+            { title: 'Givre & Lumière', meta: 'WAV 24-bit', duration: '04:08', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCzldfn1aApvLDURLmfKJxG5zF2aINDtPKzQIyeCYkDwJSwiCI2pULFAVo7eY6wHGgNYukpBYvass7ibUM1PnFryuonaUfymHrTDvGHpBBRKcfLXAv34Bylmw2hdP33A0fg89gJRlYOoNaQiq_jLZ6ZJxBgfxjbQMJnqJvEtRPx5Pg4Khmsr74BjiAlzEb9XZrwwvn3ga6wihxM2mbEeuZdxbHM-wG1bDYt39LvXTEVAaiUdjMu3q69AedqWdM' }
+          ],
+          disco: [
+            { title: 'Onde Boréale', year: '2025 · Album', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCzldfn1aApvLDURLmfKJxG5zF2aINDtPKzQIyeCYkDwJSwiCI2pULFAVo7eY6wHGgNYukpBYvass7ibUM1PnFryuonaUfymHrTDvGHpBBRKcfLXAv34Bylmw2hdP33A0fg89gJRlYOoNaQiq_jLZ6ZJxBgfxjbQMJnqJvEtRPx5Pg4Khmsr74BjiAlzEb9XZrwwvn3ga6wihxM2mbEeuZdxbHM-wG1bDYt39LvXTEVAaiUdjMu3q69AedqWdM' },
+            { title: 'Écume EP', year: '2023 · EP', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCmuY9nzW8lv66g4cWDMNXUU_7cNgICpDE47uD1vL_GX-VFek2Rm4eguLDucmBMG63xwUWFZJSfqBJD4pfv__z2Tptq8lqCz-TQdDk7_UaEBYn2ILjYCq0vnNCk4KEIzFe5vPAS3HX8y3wHV_NXOmB53Pa13SX5B5FXCIl6mWorF6zK7IEbs2P0PJHC9QFXlFQIDT---MuGQH70N4o-9LoZh_ra4ux30q_HirocfapN2WIS29UeBs2VuEm2FL7d6w' }
+          ]
+        },
+        yanis: {
+          name: 'Yanis K.',
+          genre: 'ÉLECTRO · MARSEILLE',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCm-65rj8oeEK_grUI6l6474TKnCbFcqr5GxONJkW1Ohh10J9M6xt1cCRAjzMBdQGiqLGryLF2ibG_wk94RwNtrNnCMieUxYnSY1qcRnnKlAlRItrm-YZcB-AOjZxBna6MDuhCK1NwiL-8rC1LOqr8SpYI-FCmLnEaoqGIV3oQWqwF5BMB0q-qyJJsuqlEI4MiWUBnpX5BOUFYbZqRV0p_6tH-jJv9aAyfLtCjz4LnOTSltqCvJWBPt',
+          stats: '740k auditeurs · LOSSLESS',
+          bio: 'Producteur et vocaliste marseillais, Yanis K. fusionne basses profondes et textures modulaires captées en multipiste lossless.',
+          tracks: [
+            { title: 'Écho Cobalt', meta: 'LOSSLESS', duration: '05:04', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBF3adfyc-QgPRosOZr7trUNiKqQM3EyYzizwFQWhKmen-PxpLcyGjUX4-XyjdO-nPypVeTikH81pLda7qLPn3KuF_P1pn8eXbQvhQy38-nDspoVSXQpd80gkYRglakgftKiA82qC9_eYWFoQL1GDNz9LXKx5ClMxgVaHxqeYA2nPQI4CQwBFqHfz8a5Bt-Bpgu2R9S0hcQHkbVzD-qUldRXLdv3MS_q6_kQbiA2SaI1lg00uB3EdSYSVBn' },
+            { title: 'Courant Marin', meta: 'FLAC 24-bit', duration: '04:31', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBF3adfyc-QgPRosOZr7trUNiKqQM3EyYzizwFQWhKmen-PxpLcyGjUX4-XyjdO-nPypVeTikH81pLda7qLPn3KuF_P1pn8eXbQvhQy38-nDspoVSXQpd80gkYRglakgftKiA82qC9_eYWFoQL1GDNz9LXKx5ClMxgVaHxqeYA2nPQI4CQwBFqHfz8a5Bt-Bpgu2R9S0hcQHkbVzD-qUldRXLdv3MS_q6_kQbiA2SaI1lg00uB3EdSYSVBn' }
+          ],
+          disco: [
+            { title: 'Écho Cobalt', year: '2025 · Live', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBF3adfyc-QgPRosOZr7trUNiKqQM3EyYzizwFQWhKmen-PxpLcyGjUX4-XyjdO-nPypVeTikH81pLda7qLPn3KuF_P1pn8eXbQvhQy38-nDspoVSXQpd80gkYRglakgftKiA82qC9_eYWFoQL1GDNz9LXKx5ClMxgVaHxqeYA2nPQI4CQwBFqHfz8a5Bt-Bpgu2R9S0hcQHkbVzD-qUldRXLdv3MS_q6_kQbiA2SaI1lg00uB3EdSYSVBn' },
+            { title: 'Nocturne V2', year: '2024 · Album', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrASpw3dZpfDT10hUYIgd73q81WjXkIOpWcDWo9RfH71BXT0RntVOJSjB1U2Yn69M3V8a7-JBhkqLzGAm6EQkmNt0gGpglTGdowtp-dY8D_ld-OFNnn1twRVhahOTkchQwFh7gPwp0IA6GuI_N1_zNTlcxz8pdMiipErp8WF2_3X0T5mXOv_bB-2YczRePhPmBLvs4Oy3Ey3ro43p0KbJ1Qh6wb9l3yMdS3WRor7z_K7td7FMMPwpSZU895Xh3H6c6I' }
+          ]
+        }
+      };
+
+      let followed = true;
+
+      function renderMobileArtist(id) {
+        const a = artists[id];
+        document.getElementById('m-artist-img').src = a.img;
+        document.getElementById('m-artist-img').alt = 'Portrait de ' + a.name;
+        document.getElementById('m-artist-genre').textContent = a.genre;
+        document.getElementById('m-artist-name').textContent = a.name;
+        document.getElementById('m-artist-stats').textContent = a.stats;
+        document.getElementById('m-artist-bio').textContent = a.bio;
+
+        document.getElementById('m-artist-tracks').innerHTML = a.tracks.map((tr, i) => `
+          <div role="button" tabindex="0" class="p-gutter-sm rounded-md ${i === 0 ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-primary dark:border-dark-primary' : 'bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant'} flex items-center gap-gutter-sm">
+            <img src="${tr.cover}" alt="${tr.title}" class="w-10 h-10 rounded-sm object-cover shrink-0">
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">${tr.title}</span>
+              <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary truncate" data-design-text-token="mono-sm">${tr.meta}</span>
+            </div>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">${tr.duration}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('m-artist-disco').innerHTML = a.disco.map(d => `
+          <article class="h-full p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <img src="${d.cover}" alt="${d.title}" class="w-full aspect-square rounded-sm object-cover">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">${d.title}</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">${d.year}</span>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('.m-artist-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.m-artist-chip').forEach(c => {
+            c.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+            c.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          chip.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          chip.classList.add('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+          renderMobileArtist(chip.dataset.martist);
+        });
+      });
+
+      document.getElementById('m-follow-btn').addEventListener('click', (e) => {
+        followed = !followed;
+        e.currentTarget.setAttribute('aria-pressed', String(followed));
+        e.currentTarget.textContent = followed ? 'Suivi' : 'Suivre';
+      });
+
+      renderMobileArtist('klara');
+    })();
+  </script>
+
+
+</body></html>
